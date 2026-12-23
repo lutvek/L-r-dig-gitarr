@@ -7,7 +7,8 @@ import { mic } from '../audio/mic.js';
 import { synth } from '../audio/synth.js';
 import { SONGS, tabNotes } from '../content/songs.js';
 import { faces } from '../ui/art.js';
-import { dotFor, fretboard } from '../ui/fretboard.js';
+import { dotFor } from '../ui/fretboard.js';
+import { grip } from '../ui/hand.js';
 import { icon } from '../ui/icons.js';
 import { createTabStrip } from '../ui/tabstrip.js';
 import { againButton, statusLine, tempoPicker, waitFor } from './common.js';
@@ -35,7 +36,7 @@ export function lat(stage, step, ctx) {
   function show(i) {
     if (i === shown || !notes[i]) return;
     shown = i;
-    board.replaceChildren(fretboard({ dots: [dotFor(notes[i])] }));
+    board.replaceChildren(grip({ dots: [dotFor(notes[i])] }));
   }
 
   function stop() {
