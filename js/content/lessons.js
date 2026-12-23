@@ -11,6 +11,8 @@
 // Upplägget lånar från Suzuki: lyssna först, härma, ett litet steg i taget,
 // och kom tillbaka till gamla låtar.
 
+import { SONGS } from './songs.js';
+
 const visa = (text, art) => ({ type: 'visa', text, art });
 const peka = (text, target) => ({ type: 'peka', text, target });
 const toner = (text, notes, extra = {}) => ({ type: 'toner', text, notes, ...extra });
@@ -439,6 +441,16 @@ export const MODULES = [
 ];
 
 export const LESSONS = MODULES.flatMap((m) => m.lessons.map((lesson) => ({ ...lesson, module: m })));
+
+/** En låt för sig, att spela så många gånger man vill. */
+export function freeSong(song, module) {
+  const { title, kind } = SONGS[song];
+  return {
+    title,
+    module,
+    steps: [{ type: kind === 'tab' ? 'lat' : 'komp', song, text: 'Spela så många gånger du vill!' }],
+  };
+}
 
 /** Låtar som hör till en lektion, i den ordning de dyker upp på stigen. */
 export function songsInOrder() {

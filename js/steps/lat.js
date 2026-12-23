@@ -10,7 +10,7 @@ import { faces } from '../ui/art.js';
 import { dotFor, fretboard } from '../ui/fretboard.js';
 import { icon } from '../ui/icons.js';
 import { createTabStrip } from '../ui/tabstrip.js';
-import { statusLine, waitFor } from './common.js';
+import { againButton, statusLine, tempoPicker, waitFor } from './common.js';
 
 const EARLY = 0.2; // sekunder före slaget som en ton godkänns
 const LATE = 0.5; // ... och efter (lyssnaren och trådlösa högtalare behöver en stund på sig)
@@ -18,7 +18,7 @@ const LATE = 0.5; // ... och efter (lyssnaren och trådlösa högtalare behöver
 export function lat(stage, step, ctx) {
   const song = SONGS[step.song];
   const { notes, total } = tabNotes(song, step.lines);
-  const spb = 60 / song.bpm;
+  let spb = 60 / song.bpm; // sekunder per slag, ändras med tempoväljaren
   const strip = createTabStrip(notes, { total });
   const board = h('div', { class: 'board' });
   const status = statusLine();
@@ -141,13 +141,14 @@ export function lat(stage, step, ctx) {
         : share >= 0.4
           ? `Bra! Du träffade ${hits} av ${notes.length} toner. Prova igen så går det ännu bättre.`
           : `Du träffade ${hits} av ${notes.length} toner. Öva med Spela själv och prova sen igen.`);
+      extra.replaceChildren(againButton(() => timeline('tempo')));
       if (share >= 0.4) ctx.done(result);
     } else {
       status.set('ok', 'Bra kämpat!');
       extra.replaceChildren(faces((score) => {
         result.bonus = result.bonus || score === 3;
         ctx.done(result);
-      }));
+      }), againButton(() => timeline('tempo')));
     }
   }
 
@@ -170,6 +171,7 @@ export function lat(stage, step, ctx) {
         strip.setCurrent(-1);
         paint();
         status.set('ok', 'Du klarade hela! Prova med takten också.');
+        extra.replaceChildren(againButton(wait));
         ctx.done(result);
       },
       onHeard: (text) => status.set('hint', text),
@@ -187,6 +189,11 @@ export function lat(stage, step, ctx) {
     onclick: () => (mode === m.id ? stop() : m.run()),
   }));
 
+  const tempo = tempoPicker((speed) => {
+    spb = 60 / (song.bpm * speed);
+    if (mode === 'listen' || mode === 'tempo') timeline(mode); // börja om i det nya tempot
+  });
+
   function paint() {
     buttons.forEach((b, i) => {
       const active = mode === modes[i].id;
@@ -196,7 +203,7 @@ export function lat(stage, step, ctx) {
   }
 
   stage.append(
-    h('div', { class: 'song-head' }, h('strong', {}, song.title), song.by && h('span', {}, song.by)),
+    h('div', { class: 'song-head' }, h('strong', {}, song.title), song.by && h('span', {}, song.by), tempo),
     h('div', { class: 'strip-wrap' }, strip.el, count),
     board,
     status.el,
