@@ -109,6 +109,7 @@ register('lesson', (root, { lesson, back = 'path', free = false }) => {
     mic.stop();
   }
 
+  speech.preload(lesson.steps.map((step) => step.text));
   prepareMic().then(() => {
     if (alive) show(0);
   });

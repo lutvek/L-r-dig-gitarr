@@ -39,11 +39,35 @@ webbläsaren och skickas ingenstans.
 
 Mikrofonen kräver att sidan visas över `https` (eller `localhost`).
 
+## Uppläsning
+
+Pling läser upp instruktionerna från färdiga ljudfiler i `audio/`, inlästa med Microsofts
+svenska neurala röst *Mattias* (`sv-SE-MattiasNeural`) – samma röst som i Rita lätt. Då låter
+rösten likadant på alla enheter, fungerar utan nät och kräver ingen nedladdad svensk systemröst.
+Finns ingen ljudfil för en text läses den upp med enhetens inbyggda röst i stället.
+
+Ljuden hämtas gratis och utan konto via Edge-webbläsarens uppläsningstjänst med verktyget
+[edge-tts](https://github.com/rany2/edge-tts). Det är ingen officiell tjänst och kan sluta
+fungera – de ljudfiler som redan finns i repot påverkas inte av det. Som reserv kan skriptet
+använda en fri röst som körs lokalt med [Piper](https://github.com/rhasspy/piper) (`--engine piper`).
+
+Ljudfilerna heter som en hash av röst + text, och `audio/index.json` kopplar text → fil.
+Ändrar du eller lägger till en text kör du skriptet igen. Det skapar bara de filer som saknas
+och tar bort de som inte används längre. `npm test` säger till om en text saknar ljud.
+
+```
+pip install edge-tts              # en gång; kräver också python3, node och ffmpeg
+python3 tools/generate_audio.py
+```
+
+Röst och tempo ställs in högst upp i `tools/generate_audio.py`. Där finns också listan över
+sådant som ska sägas på ett annat sätt än det skrivs, till exempel Em som "E-moll".
+
 ## Köra lokalt
 
 ```
 npm start        # http://localhost:8080
-npm test         # tonlyssning och innehåll
+npm test         # tonlyssning, innehåll och uppläsningsljud
 ```
 
 Det behövs inga beroenden, bara Node 20 eller senare.
@@ -57,6 +81,7 @@ js/steps/                 de sex stegtyperna (visa, peka, toner, ackord, lat, ko
 js/screens/               start, stigen, lektion, låtar, stämapparat, för vuxna
 js/ui/                    tabulatur, greppbräda, gitarrbild, Pling
 js/audio/                 tonlyssning (pitch, tracker, mic), gitarrljud (ks, synth), uppläsning
+audio/                    uppläsningsljuden, skapas med tools/generate_audio.py
 tests/                    körs med npm test
 ```
 

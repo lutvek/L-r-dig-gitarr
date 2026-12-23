@@ -73,7 +73,7 @@ register('adults', (root) => {
             save();
           }),
         toggle('set-voice', 'Läs upp texten',
-          speech.hasSwedish() ? 'Pling läser instruktionerna högt.' : 'Enheten saknar svensk röst, så texten visas bara. En svensk röst kan läggas till i enhetens inställningar.',
+          speech.available() ? 'Pling läser instruktionerna högt.' : 'Ljudfilerna gick inte att hämta och enheten saknar svensk röst, så texten visas bara.',
           () => state.settings.voice,
           (on) => {
             state.settings.voice = on;
