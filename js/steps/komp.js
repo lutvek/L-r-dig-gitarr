@@ -54,7 +54,8 @@ export function komp(stage, step, ctx) {
     const cell = cells[Math.floor(beat / 4)];
     cell.classList.add('now');
     cell.querySelector('.beats').children[beat % 4].classList.add('now');
-    cell.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    // Rulla bara takterna, så att ackordet och knapparna står still.
+    grid.scrollTo({ top: cell.offsetTop - grid.offsetTop, behavior: 'smooth' });
   }
 
   function stop() {
