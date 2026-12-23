@@ -4,7 +4,7 @@ import { noteName, sameNote } from '../music.js';
 import { mic } from '../audio/mic.js';
 import { synth } from '../audio/synth.js';
 import { CHORDS, chordMidis } from '../content/chords.js';
-import { fretboard } from '../ui/fretboard.js';
+import { grip } from '../ui/hand.js';
 import { icon } from '../ui/icons.js';
 
 export function statusLine() {
@@ -44,7 +44,7 @@ export function chordCard(key) {
   const chord = CHORDS[key];
   return h('div', { class: 'chord-card', style: { '--c': chord.color } },
     h('div', { class: 'chord-name' }, chord.name),
-    fretboard({ dots: chord.dots, strum: chord.strum }),
+    grip({ dots: chord.dots, strum: chord.strum }),
     h('p', { class: 'chord-how' }, STRUM_TEXT[chord.strum.length]),
   );
 }

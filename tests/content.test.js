@@ -6,6 +6,8 @@ import { CHORDS } from '../js/content/chords.js';
 import { LESSONS, MODULES, songsInOrder } from '../js/content/lessons.js';
 import { SONGS, kompBars, tabNotes } from '../js/content/songs.js';
 import { parseNotes } from '../js/music.js';
+import { dotFor } from '../js/ui/fretboard.js';
+import { fingerText } from '../js/ui/hand.js';
 
 test('varje stavelse har en ton och varje rad går jämnt upp i takter', () => {
   for (const [id, song] of Object.entries(SONGS)) {
@@ -86,4 +88,23 @@ test('stigen har åtta delar och alla låtar går att nå', () => {
   assert.equal(MODULES.length, 8);
   const reachable = new Set(songsInOrder().map((s) => s.song));
   for (const id of Object.keys(SONGS)) assert.ok(reachable.has(id), `${id} används inte i någon lektion`);
+});
+
+test('handen visar rätt finger', () => {
+  const text = (note) => fingerText([dotFor(parseNotes(note).notes[0])]);
+  assert.equal(text('1.0'), 'Lös sträng');
+  assert.equal(text('1.1'), 'Pekfingret');
+  assert.equal(text('3.2'), 'Långfingret');
+  assert.equal(text('2.3'), 'Ringfingret');
+  assert.equal(fingerText(CHORDS.Em.dots), 'Inga fingrar');
+  assert.equal(fingerText(CHORDS.EmStor.dots), 'Finger 2 och 3');
+  assert.equal(fingerText(CHORDS.D.dots), 'Finger 1, 2 och 3');
+});
+
+test('varje ackord använder ett eget finger per ton', () => {
+  for (const [id, chord] of Object.entries(CHORDS)) {
+    const fingers = chord.dots.map((d) => d.finger);
+    assert.ok(fingers.every((n) => n >= 1 && n <= 4), id);
+    assert.equal(new Set(fingers).size, fingers.length, id);
+  }
 });

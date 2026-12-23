@@ -56,5 +56,5 @@ export function fretboard({ dots = [], strum = null } = {}) {
   return svg;
 }
 
-/** Var ska fingret sitta för en ton i tabulaturen? */
+/** Var ska fingret sitta för en ton i tabulaturen? I band 1–3 har varje finger sitt eget band. */
 export const dotFor = (note) => ({ s: note.s, f: note.f, finger: note.f });

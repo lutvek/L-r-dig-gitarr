@@ -24,7 +24,7 @@ kom ofta tillbaka till gamla låtar.
 | 8 Stora konserten | Rytmvariation, stora G och C, konsert med diplom | Regn-Blinka |
 
 Anpassat för små händer och en 1/2-gitarr med nylonsträngar: melodierna håller sig
-till band 0–3, och de första ackorden använder bara de tre tunnaste strängarna.
+till band 0–3 med ett finger per band (en hand bredvid greppbrädan visar vilket), och de första ackorden använder bara de tre tunnaste strängarna.
 
 ## Så lyssnar appen
 
@@ -55,7 +55,7 @@ index.html, css/app.css   sidan och utseendet
 js/content/               lektioner, låtar och ackord – här ändrar man innehåll
 js/steps/                 de sex stegtyperna (visa, peka, toner, ackord, lat, komp)
 js/screens/               start, stigen, lektion, låtar, stämapparat, för vuxna
-js/ui/                    tabulatur, greppbräda, gitarrbild, Pling
+js/ui/                    tabulatur, greppbräda, hand, gitarrbild, Pling
 js/audio/                 tonlyssning (pitch, tracker, mic), gitarrljud (ks, synth), uppläsning
 tests/                    körs med npm test
 ```

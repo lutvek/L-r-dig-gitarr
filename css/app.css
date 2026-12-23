@@ -220,6 +220,17 @@ input[type="text"] {
 .fb-dot { stroke: #fff; stroke-width: 3; }
 .fb-finger { font: 800 17px var(--display); fill: #fff; text-anchor: middle; pointer-events: none; }
 
+/* Greppbrädan med vänsterhanden bredvid */
+.grip { width: 100%; max-width: 500px; margin: 0 auto; display: flex; align-items: center; justify-content: center; gap: 8px; }
+.grip .fretboard { flex: 1 1 0; min-width: 0; }
+.hand { flex: none; width: 88px; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.hand svg { display: block; width: 84px; }
+.hand-skin { fill: #f3e6cf; stroke: #cdb68c; stroke-width: 2; }
+.hand-finger text { font: 800 13px var(--display); fill: var(--dimma); text-anchor: middle; }
+.hand-finger.on .hand-skin { stroke: var(--black); }
+.hand-finger.on text { fill: #fff; }
+.hand-name { font: 800 .9rem/1.2 var(--display); text-align: center; text-wrap: balance; }
+
 /* ---------- Tabulatur ---------- */
 .strip-wrap { position: relative; width: 100%; }
 .tab { position: relative; width: 100%; overflow: hidden; background: var(--papper); border-radius: 18px; box-shadow: 0 3px 0 var(--kant); }
@@ -255,7 +266,7 @@ input[type="text"] {
 .pips i.on { background: var(--sol); box-shadow: inset 0 0 0 3px #d99f12; transform: scale(1.15); }
 .komp-top { position: relative; width: min(100%, 420px); }
 .chord-now { flex-direction: row; flex-wrap: wrap; justify-content: space-between; align-items: center; padding: 8px 16px 10px; }
-.chord-now .fretboard { order: 3; flex-basis: 100%; max-width: 280px; margin: 0 auto; }
+.chord-now .grip { order: 3; flex-basis: 100%; max-width: 376px; }
 /* Komp-låtar: ackordet och knapparna står still, takterna rullar emellan. */
 .stage[data-type="komp"] { overflow: hidden; }
 .stage[data-type="komp"] .bars { flex: 1 1 0; min-height: 96px; overflow-y: auto; align-content: start; padding-bottom: 4px; }
@@ -354,9 +365,13 @@ input[type="text"] {
   .bubble-pling { width: 46px; }
   .node { transform: translateX(calc(var(--shift) * 56px)); }
 }
-/* Liggande mobil: göm greppbrädan under tabulaturen så att knapparna får plats. */
+/* Liggande mobil: visa bara fingrets namn under tabulaturen så att knapparna får plats. */
 @media (max-height: 520px) {
-  .stage[data-type="lat"] .board { display: none; }
+  .stage[data-type="lat"] .grip svg { display: none; }
+  .stage[data-type="lat"] { position: relative; }
+  .stage[data-type="lat"] .board { position: absolute; top: 4px; right: 16px; width: auto; }
+  .stage[data-type="lat"] .hand { width: auto; }
+  .stage[data-type="lat"] .hand-name { font-size: 1.1rem; }
   .bubble { font-size: 1rem; padding: 8px 12px; }
   .bubble-pling { width: 40px; }
 }
@@ -368,7 +383,7 @@ input[type="text"] {
   .stage[data-type="komp"] .bars { grid-column: 2; grid-row: 2; height: 100%; justify-self: stretch; }
 }
 @media (max-height: 520px) and (min-width: 700px) {
-  .chord-now .fretboard { max-width: 240px; }
+  .chord-now .grip { max-width: 336px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }

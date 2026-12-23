@@ -4,7 +4,7 @@ import { synth } from '../audio/synth.js';
 import { CHORDS } from '../content/chords.js';
 import { SONGS, kompBars } from '../content/songs.js';
 import { faces } from '../ui/art.js';
-import { fretboard } from '../ui/fretboard.js';
+import { grip } from '../ui/hand.js';
 import { icon } from '../ui/icons.js';
 import { playChord, statusLine } from './common.js';
 
@@ -41,7 +41,7 @@ export function komp(stage, step, ctx) {
     now.style.setProperty('--c', chord.color);
     now.replaceChildren(
       h('div', { class: 'chord-name' }, chord.name),
-      fretboard({ dots: chord.dots, strum: chord.strum }),
+      grip({ dots: chord.dots, strum: chord.strum }),
       nextKey && h('div', { class: 'chord-next' }, 'Sen: ', h('span', { class: 'chip', style: { '--c': CHORDS[nextKey].color } }, CHORDS[nextKey].name)),
     );
   }

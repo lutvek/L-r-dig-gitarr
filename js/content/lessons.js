@@ -174,6 +174,7 @@ export const MODULES = [
         title: 'Tredje bandet',
         icon: '🖖',
         steps: [
+          visa('Varje finger har sitt eget band. Pekfingret tar ettan, långfingret tvåan och ringfingret trean.', { type: 'fret', dots: [{ s: 1, f: 1, finger: 1 }, { s: 1, f: 2, finger: 2 }, { s: 1, f: 3, finger: 3 }] }),
           visa('Nu tredje bandet! Använd ringfingret. Det är finger nummer 3.', { type: 'fret', dots: [{ s: 1, f: 3, finger: 3 }] }),
           harma('Tonen heter G. Härma mig!', '1.3 1.3 1.3'),
           harma('Nu går vi uppför trappan: E, F, G.', '1.0 1.1 1.3'),
