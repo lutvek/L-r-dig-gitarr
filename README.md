@@ -37,6 +37,11 @@ webbläsaren och skickas ingenstans.
   hur det gick.
 - **Utan mikrofon** fungerar allt ändå: barnet trycker på en knapp efter att ha spelat.
 
+Låtar och spela med-övningar kan spelas i 60, 80 eller 100 % av tempot. De börjar alltid på 100 %.
+
+När en låt är slut kan barnet trycka på **Spela igen**. Låtarna i en avklarad lektion
+går också att spela direkt från firaskärmen, och alla upplåsta låtar finns under **Låtar**.
+
 Mikrofonen kräver att sidan visas över `https` (eller `localhost`).
 
 ## Köra lokalt

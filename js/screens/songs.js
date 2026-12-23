@@ -2,7 +2,7 @@
 import { h } from '../dom.js';
 import { go, register } from '../nav.js';
 import { starsFor, state } from '../store.js';
-import { LESSONS, songsInOrder } from '../content/lessons.js';
+import { LESSONS, freeSong, songsInOrder } from '../content/lessons.js';
 import { SONGS } from '../content/songs.js';
 import { icon } from '../ui/icons.js';
 
@@ -27,11 +27,7 @@ register('songs', (root) => {
             onclick: () => go('lesson', {
               free: true,
               back: 'songs',
-              lesson: {
-                title: data.title,
-                module: lesson.module,
-                steps: [{ type: data.kind === 'tab' ? 'lat' : 'komp', song, text: 'Spela så många gånger du vill!' }],
-              },
+              lesson: freeSong(song, lesson.module),
             }),
           },
             h('span', { class: 'song-icon' }, open ? lesson.icon : icon('lock')),

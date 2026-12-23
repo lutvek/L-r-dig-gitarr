@@ -6,12 +6,12 @@ import { SONGS, kompBars } from '../content/songs.js';
 import { faces } from '../ui/art.js';
 import { fretboard } from '../ui/fretboard.js';
 import { icon } from '../ui/icons.js';
-import { playChord, statusLine } from './common.js';
+import { againButton, playChord, statusLine, tempoPicker } from './common.js';
 
 export function komp(stage, step, ctx) {
   const song = typeof step.song === 'string' ? SONGS[step.song] : step.song;
   const bars = kompBars(song);
-  const spb = 60 / song.bpm;
+  let spb = 60 / song.bpm; // sekunder per slag, ändras med tempoväljaren
   const pattern = (song.pattern || 'D D D D').split(' '); // per slag: D = ner, DU = ner-upp
   const totalBeats = bars.length * 4;
   const chordAt = (beat) => bars[Math.floor(beat / 4)]?.chords[beat % 4];
@@ -42,7 +42,7 @@ export function komp(stage, step, ctx) {
     now.replaceChildren(
       h('div', { class: 'chord-name' }, chord.name),
       fretboard({ dots: chord.dots, strum: chord.strum }),
-      nextKey && h('div', { class: 'chord-next' }, 'Sen: ', h('span', { class: 'chip', style: { '--c': CHORDS[nextKey].color } }, CHORDS[nextKey].name)),
+      !nextKey ? '' : h('div', { class: 'chord-next' }, 'Sen: ', h('span', { class: 'chip', style: { '--c': CHORDS[nextKey].color } }, CHORDS[nextKey].name)),
     );
   }
 
@@ -114,7 +114,7 @@ export function komp(stage, step, ctx) {
           extra.replaceChildren(faces((score) => {
             result.bonus = result.bonus || score === 3;
             ctx.done(result);
-          }));
+          }), againButton(() => run('play')));
         }
         return;
       }
@@ -132,6 +132,10 @@ export function komp(stage, step, ctx) {
     'data-mode': m.id,
     onclick: () => (mode === m.id ? stop() : run(m.id)),
   }));
+  const tempo = tempoPicker((speed) => {
+    spb = 60 / (song.bpm * speed);
+    if (mode) run(mode); // börja om i det nya tempot
+  });
   function paint() {
     buttons.forEach((b, i) => {
       const active = mode === modes[i].id;
@@ -141,7 +145,7 @@ export function komp(stage, step, ctx) {
   }
 
   stage.append(
-    h('div', { class: 'song-head' }, h('strong', {}, song.title), song.by && h('span', {}, song.by)),
+    h('div', { class: 'song-head' }, h('strong', {}, song.title), song.by && h('span', {}, song.by), tempo),
     h('div', { class: 'komp-top' }, now, count),
     grid,
     status.el,

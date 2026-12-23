@@ -3,6 +3,8 @@ import { h } from '../dom.js';
 import { go, register } from '../nav.js';
 import { profile } from '../store.js';
 import { synth } from '../audio/synth.js';
+import { freeSong } from '../content/lessons.js';
+import { SONGS } from '../content/songs.js';
 import { confetti, pling } from '../ui/art.js';
 import { icon } from '../ui/icons.js';
 
@@ -14,6 +16,8 @@ const HINT = {
 
 register('fira', (root, { lesson, stars }) => {
   const me = profile();
+  // Låtarna i lektionen, så att de går att spela igen direkt.
+  const songs = [...new Set(lesson.steps.map((st) => st.song))].filter((id) => typeof id === 'string' && !SONGS[id].exercise);
   const page = h('main', { class: 'page fira', style: { '--accent': lesson.module?.color } },
     h('div', { class: 'fira-pling' }, pling('wow')),
     h('h1', {}, `Bra jobbat, ${me?.name || 'du'}!`),
@@ -25,8 +29,14 @@ register('fira', (root, { lesson, stars }) => {
       h('strong', {}, me?.name),
       h('span', {}, 'har spelat Stora konserten och kan tabulatur, ackord och låtar på gitarr.'),
     ),
+    songs.length > 0 && h('div', { class: 'row fira-songs' },
+      songs.map((id) => h('button', {
+        class: 'btn btn-go',
+        onclick: () => go('lesson', { free: true, back: 'path', lesson: freeSong(id, lesson.module) }),
+      }, icon('replay', 22), `Spela ${SONGS[id].title}`)),
+    ),
     h('div', { class: 'row' },
-      h('button', { class: 'btn btn-soft', onclick: () => go('lesson', { lesson }) }, 'Spela igen'),
+      h('button', { class: 'btn btn-soft', onclick: () => go('lesson', { lesson }) }, 'Gör om lektionen'),
       h('button', { class: 'btn btn-primary', onclick: () => go('path') }, 'Vidare', icon('next')),
     ),
   );
