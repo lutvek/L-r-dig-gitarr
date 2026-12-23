@@ -69,7 +69,7 @@ export const MODULES = [
         steps: [
           visa('Gitarren har sex strängar. Här i appen har varje sträng ett nummer, ett namn och en färg. Tryck på dem och lyssna!', { type: 'strings' }),
           visa('Sträng 1 är den tunnaste. Den sitter närmast golvet. Sträng 6 är den tjockaste.', { type: 'strings', show: [1, 6] }),
-          visa('Från tjockast till tunnast heter de E, A, D, G, B, E. Kom ihåg ramsan: En Apa Dansar Glatt Bort Eftermiddagen!', { type: 'strings', rhyme: true }),
+          visa('Från tunnast till tjockast heter de E, B, G, D, A, E. Kom ihåg ramsan: En Ball Groda Dansar Aldrig Ensam!', { type: 'strings', rhyme: true }),
           toner('Spela den tjockaste strängen. Den heter E.', '6.0'),
           toner('Nu den tunnaste strängen. Den heter också E!', '1.0'),
           toner('Spela G-strängen. Det är sträng nummer 3.', '3.0'),
