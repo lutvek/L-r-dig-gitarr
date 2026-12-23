@@ -3,7 +3,7 @@ import { h } from '../dom.js';
 import { midiOf, parseNotes } from '../music.js';
 import { synth } from '../audio/synth.js';
 import { guitar, pling, strings } from '../ui/art.js';
-import { fretboard } from '../ui/fretboard.js';
+import { grip } from '../ui/hand.js';
 import { createTabStrip } from '../ui/tabstrip.js';
 import { mountTuner } from '../ui/tuner.js';
 import { chordCard, hearButton, playChord } from './common.js';
@@ -20,7 +20,7 @@ export function visa(stage, step, ctx) {
   else if (art.type === 'strings') box.append(strings(art));
   else if (art.type === 'fret') {
     box.append(
-      fretboard({ dots: art.dots }),
+      grip({ dots: art.dots }),
       hearButton('Hör tonen', () => art.dots.forEach((d, i) => synth.pluck(midiOf(d.s, d.f), synth.now() + i * 0.6, { dur: 1 }))),
     );
   } else if (art.type === 'chord') {

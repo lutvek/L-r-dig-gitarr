@@ -177,6 +177,7 @@ input[type="text"] {
 .status .icon { animation: pulse 1.2s ease-in-out infinite; }
 .board { width: min(100%, 400px); }
 .extra:empty { display: none; }
+.extra .again { display: flex; margin: 12px auto 0; }
 
 /* ---------- Gitarren ---------- */
 .guitar { width: min(100%, 560px); height: auto; }
@@ -220,6 +221,17 @@ input[type="text"] {
 .fb-dot { stroke: #fff; stroke-width: 3; }
 .fb-finger { font: 800 17px var(--display); fill: #fff; text-anchor: middle; pointer-events: none; }
 
+/* Greppbrädan med vänsterhanden bredvid */
+.grip { width: 100%; max-width: 500px; margin: 0 auto; display: flex; align-items: center; justify-content: center; gap: 8px; }
+.grip .fretboard { flex: 1 1 0; min-width: 0; }
+.hand { flex: none; width: 88px; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.hand svg { display: block; width: 84px; }
+.hand-skin { fill: #f3e6cf; stroke: #cdb68c; stroke-width: 2; }
+.hand-finger text { font: 800 13px var(--display); fill: var(--dimma); text-anchor: middle; }
+.hand-finger.on .hand-skin { stroke: var(--black); }
+.hand-finger.on text { fill: #fff; }
+.hand-name { font: 800 .9rem/1.2 var(--display); text-align: center; text-wrap: balance; }
+
 /* ---------- Tabulatur ---------- */
 .strip-wrap { position: relative; width: 100%; }
 .tab { position: relative; width: 100%; overflow: hidden; background: var(--papper); border-radius: 18px; box-shadow: 0 3px 0 var(--kant); }
@@ -237,9 +249,12 @@ input[type="text"] {
 .tab-note.miss { opacity: .3; }
 .tab-lyric { font: 700 15px var(--body); fill: var(--black); text-anchor: middle; }
 .count-in { position: absolute; inset: 0; display: grid; place-items: center; font: 800 5rem/1 var(--display); color: var(--accent); background: color-mix(in srgb, var(--papper) 70%, transparent); border-radius: 18px; pointer-events: none; }
-.song-head { width: 100%; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.song-head { width: 100%; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .song-head strong { font: 800 1.25rem var(--display); }
 .song-head span { color: var(--dimma); font-size: .9rem; }
+.tempo { display: flex; margin-left: auto; padding: 3px; border-radius: 999px; background: #fff; box-shadow: inset 0 0 0 2px var(--kant); }
+.tempo button { min-width: 52px; min-height: 40px; padding: 0 8px; border-radius: 999px; font: 800 .95rem var(--display); color: var(--dimma); }
+.tempo button[aria-pressed="true"] { background: var(--black); color: #fff; }
 .modes { width: 100%; }
 .mode { flex: 1 1 130px; }
 .mode.active { background: var(--black); color: #fff; box-shadow: 0 4px 0 #0d1630; }
@@ -255,9 +270,10 @@ input[type="text"] {
 .pips i.on { background: var(--sol); box-shadow: inset 0 0 0 3px #d99f12; transform: scale(1.15); }
 .komp-top { position: relative; width: min(100%, 420px); }
 .chord-now { flex-direction: row; flex-wrap: wrap; justify-content: space-between; align-items: center; padding: 8px 16px 10px; }
-.chord-now .fretboard { order: 3; flex-basis: 100%; max-width: 280px; margin: 0 auto; }
+.chord-now .grip { order: 3; flex-basis: 100%; max-width: 376px; }
 /* Komp-låtar: ackordet och knapparna står still, takterna rullar emellan. */
-.stage[data-type="komp"] { overflow: hidden; }
+/* Får allt inte plats går det att rulla, och knapparna ligger alltid kvar längst ner. */
+.stage[data-type="komp"] .modes { position: sticky; bottom: 0; z-index: 2; }
 .stage[data-type="komp"] .bars { flex: 1 1 0; min-height: 96px; overflow-y: auto; align-content: start; padding-bottom: 4px; }
 .bars { width: 100%; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
 .bar { background: var(--papper); border-radius: 14px; padding: 8px 10px; box-shadow: 0 2px 0 var(--kant); display: flex; flex-direction: column; gap: 4px; scroll-margin: 60px; }
@@ -354,9 +370,21 @@ input[type="text"] {
   .bubble-pling { width: 46px; }
   .node { transform: translateX(calc(var(--shift) * 56px)); }
 }
-/* Liggande mobil: göm greppbrädan under tabulaturen så att knapparna får plats. */
+/* Liten stående mobil: titel och tempo på samma rad. */
+@media (max-width: 420px) and (max-height: 740px) {
+  .stage[data-type="komp"] { gap: 8px; }
+  .stage[data-type="komp"] .song-head > span { display: none; }
+  .stage[data-type="komp"] .song-head { flex-wrap: nowrap; }
+  .stage[data-type="komp"] .song-head strong { font-size: 1.1rem; line-height: 1.1; }
+}
+/* Liggande mobil: visa bara fingrets namn under tabulaturen så att knapparna får plats. */
 @media (max-height: 520px) {
-  .stage[data-type="lat"] .board { display: none; }
+  .stage[data-type="lat"] .grip svg { display: none; }
+  .stage[data-type="lat"] { position: relative; }
+  .stage[data-type="lat"] .board { position: absolute; top: 18px; right: 200px; width: auto; }
+  .stage[data-type="lat"] .song-head > span { display: none; }
+  .stage[data-type="lat"] .hand { width: auto; }
+  .stage[data-type="lat"] .hand-name { font-size: 1.1rem; }
   .bubble { font-size: 1rem; padding: 8px 12px; }
   .bubble-pling { width: 40px; }
 }
@@ -368,7 +396,33 @@ input[type="text"] {
   .stage[data-type="komp"] .bars { grid-column: 2; grid-row: 2; height: 100%; justify-self: stretch; }
 }
 @media (max-height: 520px) and (min-width: 700px) {
-  .chord-now .fretboard { max-width: 240px; }
+  .chord-now .grip { max-width: 336px; }
+}
+/* Komp på små skärmar: ansiktena efter låten tar takternas plats, och "Spela med" räcker som igen-knapp. */
+@media (max-height: 740px) {
+  .stage[data-type="komp"]:has(.extra:not(:empty)) .bars { display: none; }
+  .stage[data-type="komp"] .extra .again { display: none; }
+}
+/* Riktigt låga skärmar: Plings text läses upp men göms, så att ackord, takter och knappar får plats. */
+@media (max-height: 600px) {
+  .lesson:has(.stage[data-type="komp"]) .bubble-row { display: none; }
+  .stage[data-type="komp"] .status { display: none; }
+}
+/* Liggande mobil: ackordet till vänster, tempo, takter och knappar till höger. */
+@media (max-height: 520px) and (min-width: 480px) {
+  .stage[data-type="komp"] { display: grid; grid-template-columns: minmax(230px, 5fr) 7fr; grid-template-rows: auto minmax(44px, 1fr) auto; gap: 6px 12px; padding-block: 4px 6px; }
+  .stage[data-type="komp"] > * { grid-column: 2; justify-self: stretch; }
+  .stage[data-type="komp"] .komp-top { grid-column: 1; grid-row: 1 / 4; align-self: center; width: 100%; }
+  .stage[data-type="komp"] .song-head { grid-row: 1; flex-wrap: nowrap; }
+  .stage[data-type="komp"] .song-head > span { display: none; }
+  .stage[data-type="komp"] .song-head strong { font-size: 1.05rem; line-height: 1.1; }
+  .stage[data-type="komp"] .bars { grid-column: 2; grid-row: 2; height: 100%; min-height: 0; }
+  .stage[data-type="komp"] .extra { grid-row: 2; align-self: center; }
+  .stage[data-type="komp"] .extra .faces-q { display: none; }
+  .stage[data-type="komp"] .extra .face { padding: 2px 8px; }
+  .stage[data-type="komp"] .modes { grid-row: 3; flex-wrap: nowrap; }
+  .stage[data-type="komp"] .mode { flex: 1 1 0; min-height: 44px; padding: 6px 10px; }
+  .lesson:has(.stage[data-type="komp"]) .lesson-foot { padding-block: 4px 8px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }

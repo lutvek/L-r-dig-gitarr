@@ -3,7 +3,8 @@ import { h, sleep } from '../dom.js';
 import { parseNotes } from '../music.js';
 import { mic } from '../audio/mic.js';
 import { synth } from '../audio/synth.js';
-import { dotFor, fretboard } from '../ui/fretboard.js';
+import { dotFor } from '../ui/fretboard.js';
+import { grip } from '../ui/hand.js';
 import { icon } from '../ui/icons.js';
 import { createTabStrip } from '../ui/tabstrip.js';
 import { hearButton, statusLine, waitFor } from './common.js';
@@ -21,7 +22,7 @@ export function toner(stage, step, ctx) {
 
   const show = (i) => {
     strip.setIndex(i);
-    if (notes[i]) board.replaceChildren(fretboard({ dots: [dotFor(notes[i])] }));
+    if (notes[i]) board.replaceChildren(grip({ dots: [dotFor(notes[i])] }));
   };
 
   async function demo() {

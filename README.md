@@ -16,7 +16,7 @@ kom ofta tillbaka till gamla låtar.
 |-----|----------|-------|
 | 1 Hej gitarren! | Gitarrens delar, sitta och hålla, strängarnas namn, stämma | |
 | 2 Lösa strängar | Knäppa en sträng i taget, läsa tabulatur med nollor, hålla takten | Tre små strängar, Björnens steg |
-| 3 Ett finger i taget | Band 1 och 3 på E- och H-strängen | Humlan Hugo, Katten på trappan |
+| 3 Ett finger i taget | Band 1 och 3 på E- och B-strängen | Humlan Hugo, Katten på trappan |
 | 4 Melodier | Tonen A, byta sträng mitt i en melodi | Blinka lilla stjärna, Broder Jakob |
 | 5 Första ackorden | Em, G och C med högst ett finger | Draken Glöd |
 | 6 Byta ackord | G7, byta i takt, melodi och komp till samma visa | Björnen sover |
@@ -24,7 +24,7 @@ kom ofta tillbaka till gamla låtar.
 | 8 Stora konserten | Rytmvariation, stora G och C, konsert med diplom | Regn-Blinka |
 
 Anpassat för små händer och en 1/2-gitarr med nylonsträngar: melodierna håller sig
-till band 0–3, och de första ackorden använder bara de tre tunnaste strängarna.
+till band 0–3 med ett finger per band (en hand bredvid greppbrädan visar vilket), och de första ackorden använder bara de tre tunnaste strängarna.
 
 ## Så lyssnar appen
 
@@ -36,6 +36,11 @@ webbläsaren och skickas ingenstans.
 - **Ackord:** appen räknar anslagen men bedömer inte greppet. Barnet säger själv
   hur det gick.
 - **Utan mikrofon** fungerar allt ändå: barnet trycker på en knapp efter att ha spelat.
+
+Låtar och spela med-övningar kan spelas i 60, 80 eller 100 % av tempot. De börjar alltid på 100 %.
+
+När en låt är slut kan barnet trycka på **Spela igen**. Låtarna i en avklarad lektion
+går också att spela direkt från firaskärmen, och alla upplåsta låtar finns under **Låtar**.
 
 Mikrofonen kräver att sidan visas över `https` (eller `localhost`).
 
@@ -79,7 +84,7 @@ index.html, css/app.css   sidan och utseendet
 js/content/               lektioner, låtar och ackord – här ändrar man innehåll
 js/steps/                 de sex stegtyperna (visa, peka, toner, ackord, lat, komp)
 js/screens/               start, stigen, lektion, låtar, stämapparat, för vuxna
-js/ui/                    tabulatur, greppbräda, gitarrbild, Pling
+js/ui/                    tabulatur, greppbräda, hand, gitarrbild, Pling
 js/audio/                 tonlyssning (pitch, tracker, mic), gitarrljud (ks, synth), uppläsning
 audio/                    uppläsningsljuden, skapas med tools/generate_audio.py
 tests/                    körs med npm test

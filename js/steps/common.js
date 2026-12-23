@@ -4,7 +4,7 @@ import { noteName, sameNote } from '../music.js';
 import { mic } from '../audio/mic.js';
 import { synth } from '../audio/synth.js';
 import { CHORDS, chordMidis } from '../content/chords.js';
-import { fretboard } from '../ui/fretboard.js';
+import { grip } from '../ui/hand.js';
 import { icon } from '../ui/icons.js';
 
 export function statusLine() {
@@ -29,6 +29,29 @@ export function hearButton(label, play) {
   }, icon('sound', 22), label);
 }
 
+const TEMPOS = [60, 80, 100]; // procent av låtens tempo
+
+/** Väljare för tempot. onPick får farten som andel, till exempel 0.8. */
+export function tempoPicker(onPick) {
+  const buttons = TEMPOS.map((percent) => h('button', {
+    'aria-pressed': String(percent === 100),
+    onclick: (event) => {
+      if (event.currentTarget.getAttribute('aria-pressed') === 'true') return;
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === event.currentTarget)));
+      onPick(percent / 100);
+    },
+  }, `${percent}%`));
+  return h('div', { class: 'tempo', role: 'group', 'aria-label': 'Tempo' }, buttons);
+}
+
+/** Visas när en låt är slut: samma låt en gång till, på samma sätt. */
+export function againButton(play) {
+  const button = h('button', { class: 'btn btn-go again', onclick: play }, icon('replay', 22), 'Spela igen');
+  // På små skärmar hamnar knappen annars nedanför kanten.
+  requestAnimationFrame(() => button.scrollIntoView({ block: 'nearest', behavior: 'smooth' }));
+  return button;
+}
+
 export function playChord(key, when = 0, opts) {
   synth.strum(chordMidis(CHORDS[key]), when, opts);
 }
@@ -44,7 +67,7 @@ export function chordCard(key) {
   const chord = CHORDS[key];
   return h('div', { class: 'chord-card', style: { '--c': chord.color } },
     h('div', { class: 'chord-name' }, chord.name),
-    fretboard({ dots: chord.dots, strum: chord.strum }),
+    grip({ dots: chord.dots, strum: chord.strum }),
     h('p', { class: 'chord-how' }, STRUM_TEXT[chord.strum.length]),
   );
 }
