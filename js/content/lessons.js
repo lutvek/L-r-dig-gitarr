@@ -69,7 +69,7 @@ export const MODULES = [
         steps: [
           visa('Gitarren har sex strängar. Här i appen har varje sträng ett nummer, ett namn och en färg. Tryck på dem och lyssna!', { type: 'strings' }),
           visa('Sträng 1 är den tunnaste. Den sitter närmast golvet. Sträng 6 är den tjockaste.', { type: 'strings', show: [1, 6] }),
-          visa('Från tjockast till tunnast heter de E, A, D, G, H, E. Kom ihåg ramsan: En Apa Dansar Glatt Hela Eftermiddagen!', { type: 'strings', rhyme: true }),
+          visa('Från tjockast till tunnast heter de E, A, D, G, B, E. Kom ihåg ramsan: En Apa Dansar Glatt Bort Eftermiddagen!', { type: 'strings', rhyme: true }),
           toner('Spela den tjockaste strängen. Den heter E.', '6.0'),
           toner('Nu den tunnaste strängen. Den heter också E!', '1.0'),
           toner('Spela G-strängen. Det är sträng nummer 3.', '3.0'),
@@ -98,10 +98,10 @@ export const MODULES = [
         title: 'Tre tunna strängar',
         icon: '🎶',
         steps: [
-          visa('Nu spelar vi på de tre tunnaste strängarna: G, H och E. Du behöver bara höger hand.', { type: 'strings', show: [3, 2, 1] }),
+          visa('Nu spelar vi på de tre tunnaste strängarna: G, B och E. Du behöver bara höger hand.', { type: 'strings', show: [3, 2, 1] }),
           visa('Knäpp med tummen eller pekfingret. En sträng i taget, lugnt och fint.', { type: 'guitar', part: 'ljudhal' }),
           harma('Jag spelar först. Sen härmar du mig!', '3.0 3.0 3.0'),
-          harma('Nu H-strängen.', '2.0 2.0 2.0'),
+          harma('Nu B-strängen.', '2.0 2.0 2.0'),
           harma('Och den tunnaste, E.', '1.0 1.0 1.0'),
           harma('Nu byter vi sträng. Lyssna noga och härma!', '3.0 2.0 1.0 2.0 3.0'),
         ],
@@ -192,11 +192,11 @@ export const MODULES = [
       },
       {
         id: 'hstrangen',
-        title: 'H-strängen',
+        title: 'B-strängen',
         icon: '✌️',
         steps: [
-          visa('Samma fingrar, men på sträng 2. Det är H-strängen.', { type: 'fret', dots: [{ s: 2, f: 1, finger: 1 }, { s: 2, f: 3, finger: 3 }] }),
-          harma('Tonerna heter H, C och D.', '2.0 2.1 2.3'),
+          visa('Samma fingrar, men på sträng 2. Det är B-strängen.', { type: 'fret', dots: [{ s: 2, f: 1, finger: 1 }, { s: 2, f: 3, finger: 3 }] }),
+          harma('Tonerna heter B, C och D.', '2.0 2.1 2.3'),
           toner('Ner och upp igen.', '2.3 2.1 2.0 2.1 2.3'),
         ],
       },
@@ -205,7 +205,7 @@ export const MODULES = [
         title: 'Katten på trappan',
         icon: '🐱',
         steps: [
-          visa('Katten smyger i trappan på H-strängen. Lyssna!', { type: 'emoji', v: '🐱' }),
+          visa('Katten smyger i trappan på B-strängen. Lyssna!', { type: 'emoji', v: '🐱' }),
           lat('Först de två första raderna.', 'katten', { lines: [0, 2] }),
           lat('Nu hela låten!', 'katten'),
         ],
@@ -301,7 +301,7 @@ export const MODULES = [
         title: 'Ackordet C',
         icon: '🔵',
         steps: [
-          visa('C tar du med pekfingret på H-strängen, i första bandet.', { type: 'chord', chord: 'C' }),
+          visa('C tar du med pekfingret på B-strängen, i första bandet.', { type: 'chord', chord: 'C' }),
           ackord('Slå an C fyra gånger.', 'C'),
           komp('Byt mellan G och C. Lyft fingret i god tid!', byt('G G C C G G C C')),
         ],

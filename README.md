@@ -16,7 +16,7 @@ kom ofta tillbaka till gamla låtar.
 |-----|----------|-------|
 | 1 Hej gitarren! | Gitarrens delar, sitta och hålla, strängarnas namn, stämma | |
 | 2 Lösa strängar | Knäppa en sträng i taget, läsa tabulatur med nollor, hålla takten | Tre små strängar, Björnens steg |
-| 3 Ett finger i taget | Band 1 och 3 på E- och H-strängen | Humlan Hugo, Katten på trappan |
+| 3 Ett finger i taget | Band 1 och 3 på E- och B-strängen | Humlan Hugo, Katten på trappan |
 | 4 Melodier | Tonen A, byta sträng mitt i en melodi | Blinka lilla stjärna, Broder Jakob |
 | 5 Första ackorden | Em, G och C med högst ett finger | Draken Glöd |
 | 6 Byta ackord | G7, byta i takt, melodi och komp till samma visa | Björnen sover |

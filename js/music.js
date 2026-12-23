@@ -2,7 +2,7 @@
 
 // Sträng 1 är den tunnaste (ljusa E), sträng 6 den tjockaste (mörka E).
 export const OPEN = { 1: 64, 2: 59, 3: 55, 4: 50, 5: 45, 6: 40 };
-export const STRING_NAME = { 1: 'E', 2: 'H', 3: 'G', 4: 'D', 5: 'A', 6: 'E' };
+export const STRING_NAME = { 1: 'E', 2: 'B', 3: 'G', 4: 'D', 5: 'A', 6: 'E' };
 export const STRING_COLOR = {
   1: '#e5484d', // röd
   2: '#f08a24', // orange
@@ -12,9 +12,9 @@ export const STRING_COLOR = {
   6: '#8250df', // lila
 };
 
-// Svenska tonnamn: H i stället för B.
-const NAMES = ['C', 'C♯', 'D', 'D♯', 'E', 'F', 'F♯', 'G', 'G♯', 'A', 'A♯', 'H'];
-const LETTER = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, H: 11, B: 11 };
+// Tonen under C heter B här (inte H), så att strängen och tonen heter samma sak.
+const NAMES = ['C', 'C♯', 'D', 'D♯', 'E', 'F', 'F♯', 'G', 'G♯', 'A', 'A♯', 'B'];
+const LETTER = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
 
 export const midiOf = (string, fret) => OPEN[string] + fret;
 export const noteName = (midi) => NAMES[((Math.round(midi) % 12) + 12) % 12];
@@ -46,7 +46,7 @@ export function parseNotes(text, startBeat = 0) {
     if (head !== 'r') {
       let note;
       const tab = /^([1-6])\.(\d{1,2})$/.exec(head);
-      const named = /^([A-H])(#?)(\d)$/.exec(head);
+      const named = /^([A-G])(#?)(\d)$/.exec(head);
       if (tab) {
         const s = Number(tab[1]);
         const f = Number(tab[2]);

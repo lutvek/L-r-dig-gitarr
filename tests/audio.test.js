@@ -68,7 +68,7 @@ test('de tjocka strängarna och Broder Jakobs snabba toner', () => {
 });
 
 test('fel ton godkänns inte', () => {
-  // Väntar på G (sträng 3) men barnet spelar A, H, C, D, F.
+  // Väntar på G (sträng 3) men barnet spelar A, B, C, D, F.
   const wrong = played('3.2 2.0 2.1 2.3 1.1');
   assert.equal(follow(perform(wrong), [55]).length, 0);
   // Väntar på G två gånger men den spelas bara en gång och får klinga ut.

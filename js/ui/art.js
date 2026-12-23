@@ -81,7 +81,7 @@ export function guitar({ part = null, onPick = null } = {}) {
 
 /** De sex strängarna som tryckbara staplar. show: vilka som ska lyftas fram. */
 export function strings({ show = null, rhyme = false } = {}) {
-  const words = { 6: 'En', 5: 'Apa', 4: 'Dansar', 3: 'Glatt', 2: 'Hela', 1: 'Eftermiddagen' };
+  const words = { 6: 'En', 5: 'Apa', 4: 'Dansar', 3: 'Glatt', 2: 'Bort', 1: 'Eftermiddagen' };
   const order = rhyme ? [6, 5, 4, 3, 2, 1] : [1, 2, 3, 4, 5, 6];
   return h('div', { class: 'strings-art' },
     order.map((n) => h('button', {
